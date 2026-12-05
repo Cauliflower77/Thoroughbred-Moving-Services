@@ -434,6 +434,23 @@
             <div class="card"><div class="bd"><div class="muted small">Completed attributed revenue</div><div class="total" id="mRevenue">$0</div></div></div>
             <div class="card"><div class="bd"><div class="muted small">Recorded marketing spend</div><div class="total" id="mSpend">$0</div></div></div>
           </div>
+          <div class="card" style="margin-bottom:14px">
+            <div class="hd"><h2>Monthly growth & annualized run rate</h2><span class="muted small">Marketing-attributed records only</span></div>
+            <div class="bd">
+              <div class="four" style="margin-bottom:10px">
+                <div><div class="muted small">Trailing 90-day revenue</div><div class="total" id="m90Revenue">$0</div></div>
+                <div><div class="muted small">Annualized revenue run rate</div><div class="total" id="mAnnualRunRate">$0</div></div>
+                <div><div class="muted small">Latest month revenue</div><div class="total" id="mLatestMonth">$0</div></div>
+                <div><div class="muted small">Month-over-month change</div><div class="total" id="mMoMGrowth">—</div></div>
+              </div>
+              <div style="overflow-x:auto">
+                <table style="width:100%;border-collapse:collapse;min-width:620px">
+                  <thead><tr class="small muted"><th align="left">Month</th><th>Leads</th><th>Booked</th><th>Completed revenue</th><th>Marketing spend</th><th>Revenue growth</th></tr></thead>
+                  <tbody id="mTrendRows"><tr><td colspan="6" class="muted">No monthly marketing history yet.</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
           <div class="two">
             <div class="card">
               <div class="hd"><h2>Add a lead</h2></div>
@@ -896,6 +913,17 @@
       const leads=state.marketingLeads||[], spends=state.marketingSpend||[];
       const totalSpend=spends.reduce((a,x)=>a+Number(x.amount||0),0);
       const completed=leads.filter(x=>x.status==='Completed');
+      const now=new Date(), monthKey=d=>{const z=new Date(d);return isNaN(+z)?'':z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0');};
+      const months=[]; for(let k=5;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push({key:monthKey(d),label:d.toLocaleString('en-US',{month:'short',year:'2-digit'})});}
+      const monthly=months.map(m=>{const ml=leads.filter(x=>monthKey(x.createdAt||x.createdDate)===m.key);const mr=completed.filter(x=>monthKey(x.completedAt||x.createdAt)===m.key).reduce((a,x)=>a+Number(x.completedRevenue||0),0);const ms=spends.filter(x=>monthKey(x.date)===m.key).reduce((a,x)=>a+Number(x.amount||0),0);return {...m,leads:ml.length,booked:ml.filter(x=>['Booked','Completed'].includes(x.status)).length,revenue:mr,spend:ms};});
+      const latest=monthly[monthly.length-1], prior=monthly[monthly.length-2];
+      const mom=prior&&prior.revenue>0?(latest.revenue/prior.revenue-1)*100:null;
+      const since90=new Date(now.getTime()-90*86400000);
+      const rev90=completed.filter(x=>new Date(x.completedAt||x.createdAt)>=since90).reduce((a,x)=>a+Number(x.completedRevenue||0),0);
+      $('#m90Revenue').textContent=money(rev90);$('#mAnnualRunRate').textContent=money(rev90/3*12);
+      $('#mLatestMonth').textContent=money(latest.revenue);$('#mMoMGrowth').textContent=mom===null?'—':(mom>=0?'+':'')+mom.toFixed(1)+'%';
+      $('#mTrendRows').innerHTML=monthly.map((m,i)=>{const prev=monthly[i-1];const growth=prev&&prev.revenue>0?((m.revenue/prev.revenue-1)*100):null;return '<tr><td>'+m.label+'</td><td align="center">'+m.leads+'</td><td align="center">'+m.booked+'</td><td align="right">'+money(m.revenue)+'</td><td align="right">'+money(m.spend)+'</td><td align="right">'+(growth===null?'—':(growth>=0?'+':'')+growth.toFixed(1)+'%')+'</td></tr>';}).join('');
+
       const booked=leads.filter(x=>['Booked','Completed'].includes(x.status));
       const revenue=completed.reduce((a,x)=>a+Number(x.completedRevenue||0),0);
       const costs=completed.reduce((a,x)=>a+Number(x.laborCost||0)+Number(x.platformFees||0)+Number(x.otherDirectCost||0),0);
