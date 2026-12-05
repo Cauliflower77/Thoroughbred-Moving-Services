@@ -1664,6 +1664,7 @@ Moving Labor Marketplace
         <button class="tab" role="tab" aria-selected="false" data-tab="book">Book</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="provider">Provider</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="admin">Admin</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="marketing">Marketing</button>
         <button class="tab" role="tab" aria-selected="false" data-tab="debug">Debug</button>
       </div>
     </nav>
@@ -1960,6 +1961,104 @@ Moving Labor Marketplace
       </div>
     </section>
 
+    <!-- MARKETING / CRM -->
+    <section id="marketing" class="view hidden" aria-labelledby="marketingTitle">
+      <div class="card">
+        <div class="hd">
+          <div><h2 id="marketingTitle">Marketing Command Center</h2><div class="muted small">Lead attribution • campaign spend • conversion • job contribution • owner-profit planning</div></div>
+          <span class="pill">Owner view</span>
+        </div>
+        <div class="bd">
+          <div class="notice small" style="margin-bottom:12px">
+            Marketing records are stored in this browser using local storage. This version does not connect directly to Facebook, Craigslist, MovingHelp, or a shared database. Enter spend and leads as they occur; UTM parameters are captured on website bookings.
+          </div>
+          <div class="four" style="margin-bottom:14px">
+            <div class="card"><div class="bd"><div class="muted small">Tracked leads</div><div class="total" id="mLeads">0</div></div></div>
+            <div class="card"><div class="bd"><div class="muted small">Booked conversion</div><div class="total" id="mConversion">—</div></div></div>
+            <div class="card"><div class="bd"><div class="muted small">Completed attributed revenue</div><div class="total" id="mRevenue">$0</div></div></div>
+            <div class="card"><div class="bd"><div class="muted small">Recorded marketing spend</div><div class="total" id="mSpend">$0</div></div></div>
+          </div>
+          <div class="two">
+            <div class="card">
+              <div class="hd"><h2>Add a lead</h2></div>
+              <div class="bd">
+                <form id="mLeadForm">
+                  <div class="row">
+                    <div class="f" style="grid-column:span 6"><label for="mlName">Customer / lead name</label><input id="mlName" required /></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlPhone">Phone</label><input id="mlPhone" /></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlService">Service requested</label><select id="mlService"><option>Residential move</option><option>Apartment move</option><option>U-Box / container</option><option>Truck loading / unloading</option><option>Labor-only</option><option>Full-service move</option><option>Safe / piano</option><option>Long-distance</option><option>Other</option></select></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlSource">Lead source</label><select id="mlSource"><option>Facebook</option><option>Craigslist</option><option>MovingHelp</option><option>Google</option><option>Website / direct</option><option>Referral</option><option>Repeat customer</option><option>Other</option></select></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlCampaign">Campaign / listing</label><input id="mlCampaign" placeholder="e.g. Gainesville U-Box, Marketplace" /></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlStatus">Pipeline stage</label><select id="mlStatus"><option>New</option><option>Contacted</option><option>Quoted</option><option>Follow-up</option><option>Booked</option><option>Completed</option><option>Lost</option><option>Cancelled</option></select></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlQuote">Quoted value ($)</label><input id="mlQuote" type="number" min="0" step=".01" value="0" /></div>
+                    <div class="f" style="grid-column:span 6"><label for="mlFollowup">Next follow-up</label><input id="mlFollowup" type="date" /></div>
+                    <div class="f" style="grid-column:span 12"><label for="mlNotes">Notes / lost reason / next action</label><textarea id="mlNotes"></textarea></div>
+                  </div>
+                  <div class="stack" style="margin-top:10px"><button class="btn" type="submit">Save lead</button></div>
+                </form>
+              </div>
+            </div>
+            <div class="card">
+              <div class="hd"><h2>Log marketing spend</h2></div>
+              <div class="bd">
+                <form id="mSpendForm">
+                  <div class="row">
+                    <div class="f" style="grid-column:span 6"><label for="msDate">Date</label><input id="msDate" type="date" required /></div>
+                    <div class="f" style="grid-column:span 6"><label for="msChannel">Channel</label><select id="msChannel"><option>Facebook</option><option>Craigslist</option><option>Google</option><option>Print / flyer</option><option>Other</option></select></div>
+                    <div class="f" style="grid-column:span 6"><label for="msCampaign">Campaign / listing</label><input id="msCampaign" placeholder="Campaign name" /></div>
+                    <div class="f" style="grid-column:span 6"><label for="msAmount">Amount paid ($)</label><input id="msAmount" type="number" min="0" step=".01" required /></div>
+                    <div class="f" style="grid-column:span 12"><label for="msNotes">Notes / billing period</label><input id="msNotes" /></div>
+                  </div>
+                  <div class="stack" style="margin-top:10px"><button class="btn" type="submit">Record spend</button><button class="btn secondary" type="button" id="mExportBtn">Export marketing data</button></div>
+                </form>
+                <div class="notice small" style="margin-top:12px">Current recorded paid spend is calculated from entries you add here. If spend is $0, ROI is shown as not applicable—not infinite.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="hd"><h2>$144K owner-profit growth planner</h2><span class="muted small">Scenario model — not a forecast</span></div>
+            <div class="bd">
+              <div class="three">
+                <div class="f"><label for="mpOwnerGoal">Annual owner-profit target ($)</label><input id="mpOwnerGoal" type="number" min="0" step="1000" value="144000" /></div>
+                <div class="f"><label for="mpMargin">Planning owner-profit margin (%)</label><input id="mpMargin" type="number" min="1" max="100" step="1" value="40" /></div>
+                <div class="f"><label for="mpCpl">Target cost per lead ($)</label><input id="mpCpl" type="number" min="0" step=".50" placeholder="Enter measured / target CPL" /></div>
+              </div>
+              <div class="four" style="margin-top:12px">
+                <div><div class="muted small">Required monthly revenue</div><div class="total" id="mpRevenueTarget">$30,000</div></div>
+                <div><div class="muted small">Average completed ticket</div><div class="total" id="mpAvgTicket">—</div></div>
+                <div><div class="muted small">Required completed jobs / month</div><div class="total" id="mpJobsNeeded">—</div></div>
+                <div><div class="muted small">Required leads / month</div><div class="total" id="mpLeadsNeeded">—</div></div>
+              </div>
+              <div class="notice small" id="mpBudgetNote" style="margin-top:12px">Add completed jobs and a target cost per lead to calculate a defensible monthly acquisition budget. The 40% margin is an editable planning assumption, not your verified current margin.</div>
+              <div class="stack" style="margin-top:10px"><button class="btn" type="button" id="mpRecalc">Recalculate plan</button></div>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="hd"><h2>Channel performance</h2><span class="muted small">Attributed completed job contribution less channel spend</span></div>
+            <div class="bd" style="overflow-x:auto">
+              <table style="width:100%;border-collapse:collapse;min-width:760px">
+                <thead><tr class="small muted"><th align="left">Channel</th><th>Leads</th><th>Booked / completed</th><th>Completed revenue</th><th>Direct job costs</th><th>Ad spend</th><th>After-ad contribution</th><th>ROI</th></tr></thead>
+                <tbody id="mChannelRows"><tr><td colspan="8" class="muted">No marketing records yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="hd"><h2>Lead pipeline and job economics</h2><span class="muted small">Save cost and revenue fields as each job progresses</span></div>
+            <div class="bd" style="overflow-x:auto">
+              <table style="width:100%;border-collapse:collapse;min-width:1100px">
+                <thead><tr class="small muted"><th align="left">Lead</th><th>Source / campaign</th><th>Stage</th><th>Booked $</th><th>Completed $</th><th>Labor $</th><th>Platform fees $</th><th>Other direct $</th><th>Contribution</th><th>Update</th></tr></thead>
+                <tbody id="mLeadRows"><tr><td colspan="10" class="muted">No leads entered yet.</td></tr></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <div class="hd"><h2>Recent spend entries</h2></div>
+            <div class="bd" id="mSpendRows"><div class="muted small">No spend recorded.</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- DEBUG -->
     <section id="debug" class="view hidden" aria-labelledby="debugTitle">
       <div class="grid">
@@ -2039,6 +2138,8 @@ Moving Labor Marketplace
     const state = {
       bookings: JSON.parse(localStorage.getItem('bookings')||'[]'),
       pricing: loadPricing(),
+      marketingLeads: JSON.parse(localStorage.getItem('marketingLeads')||'[]'),
+      marketingSpend: JSON.parse(localStorage.getItem('marketingSpend')||'[]'),
     };
 
     function loadPricing(){
@@ -2194,12 +2295,22 @@ Moving Labor Marketplace
         name: $('#bName').value.trim(), phone: cleanPhone($('#bPhone').value), email: $('#bEmail').value.trim(),
         crew: Number($('#bCrew').value), svc: $('#bSvc').value, date: $('#bDate').value, window: $('#bWin').value,
         from: $('#bFrom').value.trim(), to: $('#bTo').value.trim(), notes: $('#bNotes').value.trim(),
-        at: Date.now(), id: 'B' + Math.random().toString(36).slice(2,8).toUpperCase()
+        at: Date.now(), id: 'B' + Math.random().toString(36).slice(2,8).toUpperCase(),
+        source: getMarketingAttribution().source, campaign: getMarketingAttribution().campaign,
+        quotedValue: (JSON.parse(localStorage.getItem('lastQuote')||'null')||{}).res?.total || 0
       };
       if(!validEmail(b.email)){ toast('Enter a valid email'); return; }
       if(b.phone.length < 10){ toast('Enter a valid phone'); return; }
       state.bookings.push(b);
       localStorage.setItem('bookings', JSON.stringify(state.bookings));
+      state.marketingLeads.push({
+        id: 'L' + b.id, createdAt: new Date().toISOString(), name: b.name, phone: b.phone, service: ServiceLabel(b.svc),
+        source: b.source, campaign: b.campaign, status: 'Booked', quoteValue: b.quotedValue || 0,
+        bookedRevenue: b.quotedValue || 0, completedRevenue: 0, laborCost: 0, platformFees: 0, otherDirectCost: 0,
+        followup: '', notes: 'Website booking ' + b.id, bookingId: b.id
+      });
+      localStorage.setItem('marketingLeads', JSON.stringify(state.marketingLeads));
+      renderMarketing();
       toast('Reserved ' + b.id);
       $('#bookHint').textContent = `Saved booking ${b.id}. You can export from Debug.`;
       renderProvider();
@@ -2278,6 +2389,120 @@ Moving Labor Marketplace
       setTimeout(()=>{ t.remove(); }, 1600);
     }
 
+    // MARKETING COMMAND CENTER — local browser ledger with UTM attribution
+    const marketingChannels = ['Facebook','Craigslist','MovingHelp','Google','Website / direct','Referral','Repeat customer','Other'];
+    const escapeMarketing = v => String(v==null?'':v).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function getMarketingAttribution(){
+      const q = new URLSearchParams(location.search);
+      const raw = (q.get('utm_source')||q.get('source')||'').toLowerCase();
+      const campaign = q.get('utm_campaign')||q.get('campaign')||'';
+      const map = {'facebook':'Facebook','fb':'Facebook','craigslist':'Craigslist','movinghelp':'MovingHelp','google':'Google','referral':'Referral'};
+      return {source:map[raw]|| (raw ? 'Other' : 'Website / direct'), campaign};
+    }
+    function saveMarketingData(){
+      localStorage.setItem('marketingLeads', JSON.stringify(state.marketingLeads));
+      localStorage.setItem('marketingSpend', JSON.stringify(state.marketingSpend));
+    }
+    function addMarketingLead(e){
+      e.preventDefault();
+      const lead={
+        id:'L'+Date.now().toString(36).toUpperCase(), createdAt:new Date().toISOString(),
+        name:$('#mlName').value.trim(), phone:$('#mlPhone').value.trim(), service:$('#mlService').value,
+        source:$('#mlSource').value, campaign:$('#mlCampaign').value.trim(), status:$('#mlStatus').value,
+        quoteValue:Number($('#mlQuote').value||0), bookedRevenue:0, completedRevenue:0, laborCost:0,
+        platformFees:0, otherDirectCost:0, followup:$('#mlFollowup').value, notes:$('#mlNotes').value.trim()
+      };
+      if(!lead.name){toast('Enter a lead name');return;}
+      if(lead.status==='Booked') lead.bookedRevenue=lead.quoteValue;
+      if(lead.status==='Completed'){lead.bookedRevenue=lead.quoteValue;lead.completedRevenue=lead.quoteValue;lead.completedAt=new Date().toISOString();}
+      state.marketingLeads.unshift(lead); saveMarketingData(); $('#mLeadForm').reset(); renderMarketing(); toast('Lead saved');
+    }
+    function addMarketingSpend(e){
+      e.preventDefault();
+      const amount=Number($('#msAmount').value||0);
+      if(!(amount>=0)){toast('Enter a valid spend amount');return;}
+      const spend={id:'S'+Date.now().toString(36).toUpperCase(),date:$('#msDate').value,channel:$('#msChannel').value,campaign:$('#msCampaign').value.trim(),amount,notes:$('#msNotes').value.trim(),createdAt:new Date().toISOString()};
+      state.marketingSpend.unshift(spend); saveMarketingData(); $('#mSpendForm').reset(); $('#msDate').value=new Date().toISOString().slice(0,10); renderMarketing(); toast('Spend recorded');
+    }
+    function saveMarketingLeadRow(id,button){
+      const row=button.closest('tr'); const lead=state.marketingLeads.find(x=>x.id===id); if(!lead||!row)return;
+      const val=name=>Number(row.querySelector('[data-field="'+name+'"]').value||0);
+      const oldStatus=lead.status;
+      lead.status=row.querySelector('[data-field="status"]').value;
+      lead.bookedRevenue=val('bookedRevenue'); lead.completedRevenue=val('completedRevenue');
+      lead.laborCost=val('laborCost'); lead.platformFees=val('platformFees'); lead.otherDirectCost=val('otherDirectCost');
+      if(lead.status==='Completed' && oldStatus!=='Completed') lead.completedAt=new Date().toISOString();
+      if(lead.status!=='Completed') lead.completedAt=lead.completedAt||'';
+      saveMarketingData(); renderMarketing(); toast('Lead economics updated');
+    }
+    function renderMarketing(){
+      if(!$('#mLeadRows'))return;
+      const leads=state.marketingLeads||[], spends=state.marketingSpend||[];
+      const totalSpend=spends.reduce((a,x)=>a+Number(x.amount||0),0);
+      const completed=leads.filter(x=>x.status==='Completed');
+      const booked=leads.filter(x=>['Booked','Completed'].includes(x.status));
+      const revenue=completed.reduce((a,x)=>a+Number(x.completedRevenue||0),0);
+      const costs=completed.reduce((a,x)=>a+Number(x.laborCost||0)+Number(x.platformFees||0)+Number(x.otherDirectCost||0),0);
+      $('#mLeads').textContent=leads.length;
+      $('#mConversion').textContent=leads.length?(booked.length/leads.length*100).toFixed(1)+'%':'—';
+      $('#mRevenue').textContent=money(revenue); $('#mSpend').textContent=money(totalSpend);
+
+      const channels=[...new Set([...marketingChannels,...leads.map(x=>x.source||'Other'),...spends.map(x=>x.channel||'Other')])];
+      $('#mChannelRows').innerHTML=channels.map(ch=>{
+        const ls=leads.filter(x=>(x.source||'Other')===ch), cs=ls.filter(x=>x.status==='Completed');
+        const rev=cs.reduce((a,x)=>a+Number(x.completedRevenue||0),0);
+        const direct=cs.reduce((a,x)=>a+Number(x.laborCost||0)+Number(x.platformFees||0)+Number(x.otherDirectCost||0),0);
+        const ad=spends.filter(x=>x.channel===ch).reduce((a,x)=>a+Number(x.amount||0),0);
+        const contribution=rev-direct, after=contribution-ad;
+        const roi=ad>0?((after/ad)*100).toFixed(1)+'%':'N/A';
+        return '<tr><td>'+escapeMarketing(ch)+'</td><td align="center">'+ls.length+'</td><td align="center">'+ls.filter(x=>['Booked','Completed'].includes(x.status)).length+'</td><td align="right">'+money(rev)+'</td><td align="right">'+money(direct)+'</td><td align="right">'+money(ad)+'</td><td align="right">'+money(after)+'</td><td align="right">'+roi+'</td></tr>';
+      }).join('');
+
+      const statusOptions=['New','Contacted','Quoted','Follow-up','Booked','Completed','Lost','Cancelled'];
+      $('#mLeadRows').innerHTML=leads.length?leads.map(x=>{
+        const contribution=Number(x.completedRevenue||0)-Number(x.laborCost||0)-Number(x.platformFees||0)-Number(x.otherDirectCost||0);
+        return '<tr><td style="padding:8px 4px"><b>'+escapeMarketing(x.name)+'</b><div class="small muted">'+escapeMarketing(x.service)+' • '+escapeMarketing(x.phone||'')+'</div><div class="small muted">'+escapeMarketing(x.followup?'Follow-up: '+x.followup:'')+'</div></td>'+
+          '<td>'+escapeMarketing(x.source)+'<div class="small muted">'+escapeMarketing(x.campaign||'')+'</div></td>'+
+          '<td><select data-field="status">'+statusOptions.map(st=>'<option '+(x.status===st?'selected':'')+'>'+st+'</option>').join('')+'</select></td>'+
+          '<td><input data-field="bookedRevenue" type="number" min="0" step=".01" style="width:95px" value="'+Number(x.bookedRevenue||0)+'"></td>'+
+          '<td><input data-field="completedRevenue" type="number" min="0" step=".01" style="width:95px" value="'+Number(x.completedRevenue||0)+'"></td>'+
+          '<td><input data-field="laborCost" type="number" min="0" step=".01" style="width:85px" value="'+Number(x.laborCost||0)+'"></td>'+
+          '<td><input data-field="platformFees" type="number" min="0" step=".01" style="width:85px" value="'+Number(x.platformFees||0)+'"></td>'+
+          '<td><input data-field="otherDirectCost" type="number" min="0" step=".01" style="width:85px" value="'+Number(x.otherDirectCost||0)+'"></td>'+
+          '<td align="right">'+money(contribution)+'</td><td><button class="btn secondary" type="button" onclick="saveMarketingLeadRow(\''+x.id+'\',this)">Save</button></td></tr>';
+      }).join(''):'<tr><td colspan="10" class="muted">No leads entered yet.</td></tr>';
+
+      $('#mSpendRows').innerHTML=spends.length?spends.slice(0,12).map(x=>'<div class="kv"><span>'+escapeMarketing(x.date)+' • '+escapeMarketing(x.channel)+' • '+escapeMarketing(x.campaign||'')+'<div class="small muted">'+escapeMarketing(x.notes||'')+'</div></span><b>'+money(x.amount)+'</b></div>').join(''):'<div class="muted small">No spend recorded.</div>';
+      updateMarketingPlan();
+    }
+    function updateMarketingPlan(){
+      const goal=Number($('#mpOwnerGoal')?.value||144000), margin=clamp(Number($('#mpMargin')?.value||40)/100,.01,1);
+      const targetRevenue=goal/margin/12;
+      const done=(state.marketingLeads||[]).filter(x=>x.status==='Completed');
+      const booked=(state.marketingLeads||[]).filter(x=>['Booked','Completed'].includes(x.status));
+      const avg=done.length?done.reduce((a,x)=>a+Number(x.completedRevenue||0),0)/done.length:0;
+      const conversion=state.marketingLeads.length?booked.length/state.marketingLeads.length:0;
+      const jobs=avg>0?targetRevenue/avg:0, leads=conversion>0?jobs/conversion:0, cpl=Number($('#mpCpl')?.value||0);
+      $('#mpRevenueTarget').textContent=money(targetRevenue);
+      $('#mpAvgTicket').textContent=avg?money(avg):'—';
+      $('#mpJobsNeeded').textContent=avg?Math.ceil(jobs).toString():'—';
+      $('#mpLeadsNeeded').textContent=conversion?Math.ceil(leads).toString():'—';
+      $('#mpBudgetNote').textContent=avg&&conversion&&cpl>0?
+        'At the entered cost per lead, estimated monthly paid acquisition budget: '+money(leads*cpl)+'. Uses this Job Log’s observed lead-to-booking conversion and completed average ticket; it does not prove those rates will hold at higher volume.':
+        'Required monthly revenue is '+money(targetRevenue)+'. Add completed job values, build a measured lead-to-booking conversion rate, and enter a target cost per lead to estimate a monthly acquisition budget. The margin is an editable planning assumption, not verified current profit.';
+    }
+    function exportMarketingData(){
+      downloadFile('thoroughbred-marketing-ledger.json',JSON.stringify({exportedAt:new Date().toISOString(),leads:state.marketingLeads,spend:state.marketingSpend},null,2));
+    }
+    $('#mLeadForm').addEventListener('submit',addMarketingLead);
+    $('#mSpendForm').addEventListener('submit',addMarketingSpend);
+    $('#mExportBtn').addEventListener('click',exportMarketingData);
+    $('#mpRecalc').addEventListener('click',updateMarketingPlan);
+    $('#mpOwnerGoal').addEventListener('change',updateMarketingPlan);
+    $('#mpMargin').addEventListener('change',updateMarketingPlan);
+    $('#mpCpl').addEventListener('change',updateMarketingPlan);
+    $('#msDate').value=new Date().toISOString().slice(0,10);
+
     // Tab router
     function showTab(name){
       $$('.view').forEach(v=>v.classList.add('hidden'));
@@ -2287,6 +2512,7 @@ Moving Labor Marketplace
       });
       location.hash = name;
       if(name==='provider') renderProvider();
+      if(name==='marketing') renderMarketing();
     }
     $$('#tabs .tab').forEach(t=> t.addEventListener('click', ()=> showTab(t.dataset.tab)));
 
@@ -2326,7 +2552,7 @@ Moving Labor Marketplace
 
     // Boot
     (function boot(){
-      fillAdmin(); renderProvider(); updateMhUi();
+      fillAdmin(); renderProvider(); updateMhUi(); renderMarketing();
       const h = location.hash.replace('#','')||'home'; showTab(h);
       const d = new Date(); d.setDate(d.getDate()+2); const iso = d.toISOString().slice(0,10);
       if($('#date')) $('#date').value = iso; if($('#bDate')) $('#bDate').value = iso;
