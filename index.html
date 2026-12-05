@@ -441,10 +441,10 @@
                 <div><div class="muted small">Trailing 90-day revenue</div><div class="total" id="m90Revenue">$0</div></div>
                 <div><div class="muted small">Annualized revenue run rate</div><div class="total" id="mAnnualRunRate">$0</div></div>
                 <div><div class="muted small">Latest month revenue</div><div class="total" id="mLatestMonth">$0</div></div>
-                <div><div class="muted small">Month-over-month change</div><div class="total" id="mMoMGrowth">—</div></div>
+                <div><div class="muted small">MTD vs prior MTD</div><div class="total" id="mMoMGrowth">—</div></div>
               </div>
               <div style="overflow-x:auto">
-                <table style="width:100%;border-collapse:collapse;min-width:620px">
+                <div class="small muted" style="margin-bottom:6px">The current month is month-to-date; prior months are full calendar months.</div><table style="width:100%;border-collapse:collapse;min-width:620px">
                   <thead><tr class="small muted"><th align="left">Month</th><th>Leads</th><th>Booked</th><th>Completed revenue</th><th>Marketing spend</th><th>Revenue growth</th></tr></thead>
                   <tbody id="mTrendRows"><tr><td colspan="6" class="muted">No monthly marketing history yet.</td></tr></tbody>
                 </table>
@@ -916,8 +916,13 @@
       const now=new Date(), monthKey=d=>{const z=new Date(d);return isNaN(+z)?'':z.getFullYear()+'-'+String(z.getMonth()+1).padStart(2,'0');};
       const months=[]; for(let k=5;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);months.push({key:monthKey(d),label:d.toLocaleString('en-US',{month:'short',year:'2-digit'})});}
       const monthly=months.map(m=>{const ml=leads.filter(x=>monthKey(x.createdAt||x.createdDate)===m.key);const mr=completed.filter(x=>monthKey(x.completedAt||x.createdAt)===m.key).reduce((a,x)=>a+Number(x.completedRevenue||0),0);const ms=spends.filter(x=>monthKey(x.date)===m.key).reduce((a,x)=>a+Number(x.amount||0),0);return {...m,leads:ml.length,booked:ml.filter(x=>['Booked','Completed'].includes(x.status)).length,revenue:mr,spend:ms};});
-      const latest=monthly[monthly.length-1], prior=monthly[monthly.length-2];
-      const mom=prior&&prior.revenue>0?(latest.revenue/prior.revenue-1)*100:null;
+      const latest=monthly[monthly.length-1];
+      const thisMonthStart=new Date(now.getFullYear(),now.getMonth(),1);
+      const priorMonthStart=new Date(now.getFullYear(),now.getMonth()-1,1);
+      const priorMonthCutoff=new Date(now.getFullYear(),now.getMonth()-1,Math.min(now.getDate(),new Date(now.getFullYear(),now.getMonth(),0).getDate()),23,59,59,999);
+      const revenueInRange=(start,end)=>completed.filter(x=>{const d=new Date(x.completedAt||x.createdAt);return d>=start&&d<=end;}).reduce((a,x)=>a+Number(x.completedRevenue||0),0);
+      const currentMTD=revenueInRange(thisMonthStart,now), priorMTD=revenueInRange(priorMonthStart,priorMonthCutoff);
+      const mom=priorMTD>0?(currentMTD/priorMTD-1)*100:null;
       const since90=new Date(now.getTime()-90*86400000);
       const rev90=completed.filter(x=>new Date(x.completedAt||x.createdAt)>=since90).reduce((a,x)=>a+Number(x.completedRevenue||0),0);
       $('#m90Revenue').textContent=money(rev90);$('#mAnnualRunRate').textContent=money(rev90/3*12);
