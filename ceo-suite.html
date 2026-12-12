@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TMS OS — CEO Suite</title>
+<meta name="theme-color" content="#050814">
+<style>
+:root{--bg:#050814;--card:#0c1228;--accent:#6ee7ff;--accent2:#74f7c5;--text:#e8edff;--muted:#7a8bb8;--ok:#36d399;--warn:#fbbf24;--border:#1a2548}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,sans-serif}
+header{position:sticky;top:0;background:rgba(5,8,20,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:12px 16px;z-index:20;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:28px;height:28px;border-radius:7px;background:conic-gradient(var(--accent),#77a1ff,var(--accent2))}
+h1{margin:0;font-size:16px;font-weight:700}.sub{font-size:11px;color:var(--muted)}
+main{padding:12px;max-width:520px;margin:0 auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:linear-gradient(180deg,var(--card),#0a1024);border:1px solid var(--border);border-radius:16px;padding:14px}
+.metric{font-size:26px;font-weight:800;color:var(--accent2)}.label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.action{background:#0f1c40;border-left:3px solid var(--accent);padding:10px 12px;border-radius:10px;margin-bottom:8px;font-size:14px}
+.action strong{color:var(--accent)}
+.btn{width:100%;background:linear-gradient(180deg,#16307b,#0f2558);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:600;margin-top:8px}
+.chip{display:inline-block;background:#11225b;color:#bcd3ff;border-radius:99px;padding:3px 8px;font-size:11px;margin-right:4px}
+.opp{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #1a2548;font-size:13px}
+.score{background:var(--ok);color:#000;font-weight:800;padding:2px 8px;border-radius:99px;font-size:12px}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:24px 12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo"></div><div><h1>CEO Suite</h1><div class="sub">TMS OS · What should I do next?</div></div></div>
+  <span class="chip">LIVE</span>
+</header>
+<main>
+  <div class="grid">
+    <div class="card"><div class="label">You Keep YTD</div><div class="metric">$61.0k</div><div class="sub">+119% YoY</div></div>
+    <div class="card"><div class="label">Keep / Hr</div><div class="metric">$65.70</div><div class="sub">All jobs</div></div>
+    <div class="card"><div class="label">Open Opportunities</div><div class="metric">12</div><div class="sub">Score ≥75</div></div>
+    <div class="card"><div class="label">Under Floor</div><div class="metric" style="color:var(--warn)">3</div><div class="sub">Flagged</div></div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div class="label">Next Actions</div>
+    <div class="action"><strong>Call Raymond Allen</strong> — Nextdoor lead, ~$340 est, score 76.</div>
+    <div class="action"><strong>Fill Crew Pay</strong> for last 2 jobs — blocks true profit.</div>
+    <div class="action"><strong>Review microzone rates</strong> — live Gville first-box $10 above card.</div>
+    <button class="btn" onclick="alert('Wire to Public Lead Radar')">Open Full Queue</button>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div class="label">Top Opportunities</div>
+    <div class="opp"><span>U-Box 3-box · Lake City</span><span class="score">88</span></div>
+    <div class="opp"><span>Eustis→Ocala · Tracey J</span><span class="score">70</span></div>
+    <div class="opp"><span>Wildwood unload</span><span class="score">60</span></div>
+  </div>
+  <div class="card" style="margin-top:10px">
+    <div class="label">Command</div>
+    <button class="btn" onclick="location.href='instant-book.html'">Open Instant Book</button>
+    <button class="btn" style="background:#0d1d48;margin-top:6px" onclick="alert('Quote Desk')">New Quote</button>
+  </div>
+</main>
+<footer>TMS OS CEO Suite · Sheets source of truth · No auto-actions</footer>
+</body>
+</html>
