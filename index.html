@@ -13,160 +13,91 @@ header{position:sticky;top:0;background:rgba(5,8,20,.92);backdrop-filter:blur(16
 h1{margin:0;font-size:16px;font-weight:700}.sub{font-size:11px;color:var(--muted)}
 main{padding:12px;max-width:520px;margin:0 auto}
 .card{background:linear-gradient(180deg,var(--card),#0a1024);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px}
-.btn{width:100%;background:linear-gradient(180deg,#16307b,#0f2558);color:#fff;border:none;border-radius:12px;padding:14px;font-weight:600;margin-top:8px;font-size:16px}
+.btn{width:100%;background:linear-gradient(180deg,#16307b,#0f2558);color:#fff;border:none;border-radius:12px;padding:12px;font-weight:600;margin-top:6px}
 .btn.secondary{background:#0d1d48}
 input,select{width:100%;background:#0a1430;border:1px solid #2a3974;border-radius:12px;padding:12px;color:var(--text);margin-bottom:10px;font-size:16px}
-.metric{font-size:26px;font-weight:800;color:var(--accent2)}.label{font-size:11px;color:var(--muted);text-transform:uppercase}
-.action{background:#0f1c40;border-left:3px solid var(--accent);padding:10px 12px;border-radius:10px;margin-bottom:8px}
+.metric{font-size:24px;font-weight:800;color:var(--accent2)}.label{font-size:11px;color:var(--muted);text-transform:uppercase}
 .chip{display:inline-block;background:#11225b;color:#bcd3ff;border-radius:99px;padding:3px 8px;font-size:11px}
 .hidden{display:none}
+.lead{padding:8px 0;border-bottom:1px solid #1a2548;font-size:14px}
 footer{text-align:center;color:var(--muted);font-size:11px;padding:20px}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">
-    <div class="logo"></div>
-    <div>
-      <h1 id="title">TMS OS</h1>
-      <div class="sub" id="subtitle">Thoroughbred Moving</div>
-    </div>
-  </div>
-  <button id="modeBtn" class="chip" onclick="toggleMode()" style="border:none;background:#11225b;color:#bcd3ff">Book</button>
+  <div class="brand"><div class="logo"></div><div><h1 id="title">TMS OS</h1><div class="sub" id="subtitle">Thoroughbred Moving</div></div></div>
+  <button id="modeBtn" class="chip" onclick="toggleMode()" style="border:none;background:#11225b;color:#bcd3ff;cursor:pointer">CEO</button>
 </header>
-
 <main>
-  <!-- PUBLIC: Instant Book -->
   <div id="publicView">
-    <div class="card">
-      <h2 style="margin:0 0 4px">Thoroughbred Moving Services</h2>
-      <div class="sub">Gainesville · U-Haul Moving Help + U-Box</div>
-      <div style="margin-top:8px"><span class="chip">Insured</span> <span class="chip">Core + Ring zones</span></div>
-    </div>
+    <div class="card"><h2 style="margin:0">Thoroughbred Moving Services</h2><div class="sub">Instant quotes · U-Box + Labor</div></div>
     <div class="card">
       <div class="label">Instant Quote</div>
       <select id="service"><option value="labor">Labor only</option><option value="ubox">U-Box + Labor</option></select>
-      <input type="number" id="boxes" placeholder="U-Boxes" value="2" min="0">
-      <input type="number" id="miles" placeholder="Miles from Gainesville" value="15" min="0">
-      <select id="crew"><option value="2">2 movers</option><option value="3">3 movers</option><option value="4">4 movers</option></select>
-      <input type="number" id="hours" placeholder="Hours" value="3" min="2">
+      <input type="number" id="boxes" value="2" min="0" placeholder="Boxes">
+      <input type="number" id="miles" value="15" min="0" placeholder="Miles">
+      <select id="crew"><option value="2">2</option><option value="3">3</option><option value="4">4</option></select>
+      <input type="number" id="hours" value="3" min="2" placeholder="Hours">
       <button class="btn" onclick="calcQuote()">Get Quote</button>
-      <div id="quoteResult" class="hidden" style="margin-top:12px;text-align:center">
-        <div class="metric" id="price">$0</div>
-        <div class="sub" id="details"></div>
-        <button class="btn secondary" onclick="showBook()">Book in 60 seconds</button>
-      </div>
+      <div id="quoteResult" class="hidden" style="text-align:center;margin-top:10px"><div class="metric" id="price">$0</div><button class="btn secondary" onclick="document.getElementById('bookCard').classList.remove('hidden')">Book</button></div>
     </div>
-    <div class="card hidden" id="bookCard">
-      <div class="label">Book (Guest)</div>
-      <input id="name" placeholder="Full name">
-      <input id="phone" placeholder="Phone" type="tel">
-      <input id="town" placeholder="Town">
-      <button class="btn" onclick="submitBook()">Confirm Request</button>
-      <div class="sub" style="margin-top:6px">Draft only. We'll confirm. No auto-charge.</div>
-    </div>
+    <div class="card hidden" id="bookCard"><input id="name" placeholder="Name"><input id="phone" placeholder="Phone"><button class="btn" onclick="alert('Draft saved')">Confirm</button></div>
   </div>
-
-  <!-- CEO LOGIN -->
   <div id="loginView" class="hidden">
-    <div class="card">
-      <div class="label">CEO Login</div>
-      <input id="ceoUser" placeholder="Username" value="collin">
-      <input id="ceoPass" type="password" placeholder="Password">
-      <button class="btn" onclick="login()">Unlock CEO Suite</button>
-      <div class="sub" style="margin-top:8px">Protected. Customer view is always public.</div>
-    </div>
+    <div class="card"><div class="label">CEO Login</div><input id="ceoUser" value="collin"><input id="ceoPass" type="password" placeholder="Password"><button class="btn" onclick="login()">Unlock</button></div>
   </div>
-
-  <!-- CEO SUITE -->
   <div id="ceoView" class="hidden">
-    <div class="grid" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div class="card"><div class="label">You Keep YTD</div><div class="metric">$61.0k</div></div>
-      <div class="card"><div class="label">Keep / Hr</div><div class="metric">$65.70</div></div>
-      <div class="card"><div class="label">Open Opps</div><div class="metric">12</div></div>
-      <div class="card"><div class="label">Under Floor</div><div class="metric" style="color:var(--warn)">3</div></div>
-    </div>
-    <div class="card">
-      <div class="label">Next Actions</div>
-      <div class="action"><strong>Call Raymond Allen</strong> — score 76, ~$340</div>
-      <div class="action"><strong>Fill Crew Pay</strong> on last 2 jobs</div>
-      <div class="action"><strong>Review microzone rates</strong></div>
-      <button class="btn" onclick="alert('Wire to Public Lead Radar next')">Open Queue</button>
-    </div>
-    <div class="card">
-      <button class="btn secondary" onclick="logout()">Lock Suite</button>
-    </div>
+    <div class="card"><div class="label">Public Lead Radar</div><div id="radarList">Loading...</div><button class="btn secondary" onclick="loadRadar()">Refresh Radar</button></div>
+    <div class="card"><button class="btn secondary" onclick="logout()">Lock</button></div>
   </div>
 </main>
-
-<footer>TMS OS · One project · Sheets source of truth</footer>
-
+<footer>TMS OS · Wired to Public Lead Radar</footer>
 <script>
-const R = {labor:{2:135,3:195,4:255}, uboxFirst:189, uboxExtra:105, mileFirst:3.5, mileExtra:1.25};
-const CEO = {user:'collin', pass:'thoroughbred'};
+const R={labor:{2:135,3:195,4:255},uboxFirst:189,uboxExtra:105,mileFirst:3.5,mileExtra:1.25};
+const CEO={user:'collin',pass:'thoroughbred'};
+const WEB_APP_URL = 'https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
 
-function calcQuote() {
-  const s = document.getElementById('service').value;
-  const b = +document.getElementById('boxes').value || 0;
-  const m = +document.getElementById('miles').value || 0;
-  const c = +document.getElementById('crew').value;
-  const h = Math.max(2, +document.getElementById('hours').value || 2);
-  let p = 0, n = '';
-  if (s === 'labor') { p = (R.labor[c]||135)*h; n = c+' movers × '+h+' hrs'; }
-  else { p = R.uboxFirst + Math.max(0,b-1)*R.uboxExtra + m*(R.mileFirst+Math.max(0,b-1)*R.mileExtra); n = b+' boxes · '+m+' mi'; }
-  document.getElementById('price').textContent = '$'+Math.round(p).toLocaleString();
-  document.getElementById('details').textContent = n + ' · Rate Card zone math';
+function calcQuote(){
+  const s=document.getElementById('service').value,b=+document.getElementById('boxes').value||0,m=+document.getElementById('miles').value||0,c=+document.getElementById('crew').value,h=Math.max(2,+document.getElementById('hours').value||2);
+  let p=s==='labor'?(R.labor[c]||135)*h:R.uboxFirst+Math.max(0,b-1)*R.uboxExtra+m*(R.mileFirst+Math.max(0,b-1)*R.mileExtra);
+  document.getElementById('price').textContent='$'+Math.round(p);
   document.getElementById('quoteResult').classList.remove('hidden');
 }
-function showBook() { document.getElementById('bookCard').classList.remove('hidden'); }
-function submitBook() {
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  if (!name || !phone) return alert('Name and phone required');
-  alert('Booking request saved as draft. Collin will confirm.');
+function toggleMode(){
+  const pub=document.getElementById('publicView'),login=document.getElementById('loginView'),ceo=document.getElementById('ceoView');
+  if(!ceo.classList.contains('hidden')){logout();return;}
+  if(pub.classList.contains('hidden')){pub.classList.remove('hidden');login.classList.add('hidden');document.getElementById('modeBtn').textContent='CEO';}
+  else{pub.classList.add('hidden');login.classList.remove('hidden');document.getElementById('modeBtn').textContent='Public';}
 }
-function toggleMode() {
-  const pub = document.getElementById('publicView');
-  const login = document.getElementById('loginView');
-  const ceo = document.getElementById('ceoView');
-  if (!ceo.classList.contains('hidden')) { logout(); return; }
-  if (pub.classList.contains('hidden')) {
-    pub.classList.remove('hidden'); login.classList.add('hidden');
-    document.getElementById('modeBtn').textContent = 'Book';
-    document.getElementById('title').textContent = 'TMS OS';
-  } else {
-    pub.classList.add('hidden'); login.classList.remove('hidden');
-    document.getElementById('modeBtn').textContent = 'Public';
-    document.getElementById('title').textContent = 'CEO Login';
-  }
-}
-function login() {
-  const u = document.getElementById('ceoUser').value.trim();
-  const p = document.getElementById('ceoPass').value;
-  if (u === CEO.user && p === CEO.pass) {
+function login(){
+  if(document.getElementById('ceoUser').value.trim()===CEO.user && document.getElementById('ceoPass').value===CEO.pass){
     document.getElementById('loginView').classList.add('hidden');
     document.getElementById('ceoView').classList.remove('hidden');
-    document.getElementById('modeBtn').textContent = 'Lock';
-    document.getElementById('title').textContent = 'CEO Suite';
-    document.getElementById('subtitle').textContent = 'Unlocked · What should I do next?';
+    document.getElementById('modeBtn').textContent='Lock';
+    document.getElementById('title').textContent='CEO Suite';
     sessionStorage.setItem('tms_ceo','1');
-  } else alert('Invalid credentials');
+    loadRadar();
+  }else alert('Invalid');
 }
-function logout() {
+function logout(){
   sessionStorage.removeItem('tms_ceo');
   document.getElementById('ceoView').classList.add('hidden');
   document.getElementById('loginView').classList.add('hidden');
   document.getElementById('publicView').classList.remove('hidden');
-  document.getElementById('modeBtn').textContent = 'Book';
-  document.getElementById('title').textContent = 'TMS OS';
-  document.getElementById('subtitle').textContent = 'Thoroughbred Moving';
+  document.getElementById('modeBtn').textContent='CEO';
+  document.getElementById('title').textContent='TMS OS';
 }
-if (sessionStorage.getItem('tms_ceo')==='1') {
-  document.getElementById('publicView').classList.add('hidden');
-  document.getElementById('ceoView').classList.remove('hidden');
-  document.getElementById('modeBtn').textContent = 'Lock';
-  document.getElementById('title').textContent = 'CEO Suite';
+async function loadRadar(){
+  const el=document.getElementById('radarList');
+  el.textContent='Loading Public Lead Radar...';
+  try{
+    const res=await fetch(WEB_APP_URL+'?action=radar');
+    const data=await res.json();
+    if(!data.leads||!data.leads.length){el.textContent='No leads (deploy web app + set WEB_APP_URL)';return;}
+    el.innerHTML=data.leads.slice(0,15).map(l=>'<div class="lead">'+(l.Customer||l.Name||l.Title||JSON.stringify(l).slice(0,80))+'</div>').join('');
+  }catch(e){el.textContent='Set WEB_APP_URL after deploying TMS_OS_Radar_Wired.gs';}
 }
+if(sessionStorage.getItem('tms_ceo')==='1'){document.getElementById('publicView').classList.add('hidden');document.getElementById('ceoView').classList.remove('hidden');document.getElementById('modeBtn').textContent='Lock';document.getElementById('title').textContent='CEO Suite';loadRadar();}
 </script>
 </body>
 </html>
