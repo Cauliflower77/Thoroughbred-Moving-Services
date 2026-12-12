@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thoroughbred Moving — Instant Book</title>
+  <meta name="description" content="Instant zone-accurate quotes and 60-second booking for Thoroughbred Moving Services." />
+  <meta name="theme-color" content="#0a102a" />
+  <style>
+    :root { --bg:#070b1f; --card:#0f1738; --accent:#6ee7ff; --accent2:#74f7c5; --text:#e8edff; --muted:#8a9bc7; --border:#1e2a5a; --radius:18px; }
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(800px 400px at 20% -10%,#12205a,transparent),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,sans-serif}
+    header{position:sticky;top:0;background:rgba(7,11,31,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:12px 16px;z-index:10}
+    .brand{display:flex;align-items:center;gap:10px} .logo{width:32px;height:32px;border-radius:8px;background:conic-gradient(var(--accent),#77a1ff,var(--accent2))}
+    h1{margin:0;font-size:17px} .badge{font-size:11px;background:#0d1d48;padding:3px 8px;border-radius:99px;color:#bcd3ff}
+    main{padding:16px;max-width:480px;margin:0 auto} .card{background:linear-gradient(180deg,var(--card),#0c1433);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+    .btn{width:100%;background:linear-gradient(180deg,#1a3a8a,#0f2558);color:white;border:none;border-radius:14px;padding:14px;font-size:16px;font-weight:600;cursor:pointer}
+    .btn.secondary{background:#0d1d48} input,select{width:100%;background:#0a1430;border:1px solid #2a3974;border-radius:12px;padding:12px;color:var(--text);margin-bottom:10px;font-size:16px}
+    .total{font-size:32px;font-weight:800;color:var(--accent2)} .chip{display:inline-block;background:#11225b;border-radius:99px;padding:4px 10px;font-size:12px;margin-right:6px}
+    .team{display:flex;gap:8px;overflow-x:auto} .member{min-width:80px;text-align:center} .avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));margin:0 auto 4px}
+    footer{text-align:center;color:var(--muted);font-size:12px;padding:20px} .hidden{display:none}
+  </style>
+</head>
+<body>
+  <header><div class="brand"><div class="logo"></div><div><h1>Thoroughbred Moving</h1><span class="badge">TMS OS · Instant Book</span></div></div></header>
+  <main>
+    <section class="card"><h2 style="margin:0 0 4px">Thoroughbred Moving Services LLC</h2><div style="color:var(--muted);font-size:13px">Gainesville · U-Haul Moving Help + U-Box</div><div style="margin-top:10px"><span class="chip">Insured</span><span class="chip">U-Box specialists</span><span class="chip">Core + Ring</span></div><p style="margin:12px 0 0;font-size:14px">Instant quotes from Rate Card zone math. Labor-only + Silverado towing.</p></section>
+    <section class="card"><h3 style="margin:0 0 10px">Team</h3><div class="team"><div class="member"><div class="avatar"></div><div style="font-size:12px">Collin<br><span style="color:var(--muted)">Owner</span></div></div><div class="member"><div class="avatar"></div><div style="font-size:12px">Lead<br><span style="color:var(--muted)">Crew</span></div></div></div></section>
+    <section class="card" id="quoteCard"><h3 style="margin:0 0 12px">Instant Quote</h3><select id="service"><option value="labor">Labor only</option><option value="ubox">U-Box Delivery + Load</option></select><input type="number" id="boxes" placeholder="U-Boxes" value="2" min="0"/><input type="number" id="miles" placeholder="One-way miles" value="15" min="0"/><select id="crew"><option value="2">2 movers</option><option value="3">3 movers</option></select><input type="number" id="hours" placeholder="Hours" value="3" min="2"/><button class="btn" onclick="calcQuote()">Get Quote</button><div id="quoteResult" class="hidden" style="margin-top:16px;text-align:center"><div class="total" id="price">$0</div><div style="color:var(--muted);font-size:13px" id="details"></div><button class="btn secondary" style="margin-top:12px" onclick="document.getElementById('bookCard').classList.remove('hidden')">Book in 60s</button></div></section>
+    <section class="card hidden" id="bookCard"><h3 style="margin:0 0 12px">Book (Guest)</h3><input id="name" placeholder="Full name"/><input id="phone" placeholder="Phone" type="tel"/><input id="town" placeholder="Town"/><button class="btn" onclick="alert('Draft request saved. Wire to App Bookings next.')">Confirm Request</button><p style="font-size:12px;color:var(--muted)">Draft only — no auto-send.</p></section>
+  </main>
+  <footer>TMS OS · Rate Card math · Sheets source of truth</footer>
+  <script>
+    const R = {labor:{2:135,3:195}, uboxFirst:189, uboxExtra:105, mileFirst:3.5, mileExtra:1.25};
+    function calcQuote(){const s=document.getElementById('service').value, b=+document.getElementById('boxes').value||0, m=+document.getElementById('miles').value||0, c=+document.getElementById('crew').value, h=Math.max(2,+document.getElementById('hours').value||2); let p=0,n=''; if(s==='labor'){p=(R.labor[c]||135)*h;n=c+' movers × '+h+' hrs'}else{p=R.uboxFirst+Math.max(0,b-1)*R.uboxExtra+m*(R.mileFirst+Math.max(0,b-1)*R.mileExtra);n=b+' boxes · '+m+' mi'} p=Math.round(p); document.getElementById('price').textContent='$'+p.toLocaleString(); document.getElementById('details').textContent=n+' · Rate Card zone'; document.getElementById('quoteResult').classList.remove('hidden');}
+  </script>
+</body>
+</html>
