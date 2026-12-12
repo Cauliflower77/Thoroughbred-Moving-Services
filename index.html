@@ -3,63 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>TMS Command</title>
-<meta name="theme-color" content="#020617">
+<title>TMS Absolute Command</title>
+<meta name="theme-color" content="#000">
 <style>
-:root{--bg:#020617;--s:#0f172a;--c:#1e293b;--a:#22d3ee;--g:#34d399;--t:#f8fafc;--m:#94a3b8;--w:#fbbf24;--b:#334155}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.45 -apple-system,system-ui,sans-serif}
-header{position:sticky;top:0;background:rgba(2,6,23,.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--b);padding:16px;display:flex;align-items:center;justify-content:space-between;z-index:40}
-.logo{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,var(--a),#818cf8)}
-h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.4px}
-.sub{font-size:12px;color:var(--m)}
-main{padding:12px;max-width:500px;margin:0 auto;padding-bottom:48px}
-.card{background:var(--s);border:1px solid var(--b);border-radius:24px;padding:18px;margin-bottom:14px}
-.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.met{font-size:32px;font-weight:800;letter-spacing:-1.2px;color:var(--g)}
-.lab{font-size:11px;color:var(--m);text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
-.btn{width:100%;background:linear-gradient(180deg,#2563eb,#1d4ed8);color:#fff;border:0;border-radius:16px;padding:16px;font-weight:700;font-size:16px;margin-top:10px}
-.btn.s{background:var(--c);border:1px solid var(--b)}
-.btn.d{background:#991b1b}
-.act{background:#0c1425;border-left:4px solid var(--a);padding:14px 16px;border-radius:14px;margin-bottom:10px}
-.chip{background:var(--c);color:var(--a);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+:root{--bg:#000;--s:#0a0a0a;--c:#111;--a:#00f0ff;--g:#00ff9d;--t:#fff;--m:#666;--w:#ffb800;--b:#222}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--t);font:15px/1.4 -apple-system,system-ui,sans-serif}
+header{position:sticky;top:0;background:rgba(0,0,0,.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--b);padding:16px;display:flex;align-items:center;justify-content:space-between;z-index:50}
+.logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,var(--a),var(--g))}
+h1{margin:0;font-size:18px;font-weight:800}
+.sub{font-size:11px;color:var(--m)}
+main{padding:12px;max-width:520px;margin:0 auto;padding-bottom:60px}
+.card{background:var(--s);border:1px solid var(--b);border-radius:20px;padding:16px;margin-bottom:12px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.met{font-size:30px;font-weight:800;color:var(--g);letter-spacing:-1px}
+.lab{font-size:10px;color:var(--m);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.btn{width:100%;background:#111;color:var(--a);border:1px solid var(--a);border-radius:14px;padding:14px;font-weight:700;margin-top:8px}
+.btn.p{background:var(--a);color:#000;border:0}
+.btn.d{background:#300;color:#f66;border-color:#600}
+.act{border-left:3px solid var(--a);padding:12px;margin-bottom:8px;background:#0a0a0a}
+.chip{background:#111;color:var(--a);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--b)}
 .hid{display:none}
-input,select{width:100%;background:#0c1425;border:1px solid var(--b);border-radius:16px;padding:16px;color:var(--t);font-size:16px;margin-bottom:12px}
-.tabs{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px}
-.tab{padding:10px 16px;border-radius:999px;background:var(--c);color:var(--m);font-size:14px;font-weight:600;white-space:nowrap}
-.tab.on{background:var(--a);color:#020617}
-.lead{padding:10px 0;border-bottom:1px solid var(--b);display:flex;justify-content:space-between;align-items:center}
-.score{background:var(--g);color:#020617;font-weight:800;padding:2px 8px;border-radius:999px;font-size:12px}
-footer{text-align:center;color:var(--m);font-size:11px;padding:24px}
+input,select{width:100%;background:#000;border:1px solid var(--b);border-radius:14px;padding:14px;color:var(--t);margin-bottom:10px;font-size:16px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.tab{padding:8px 14px;border-radius:999px;background:#111;color:var(--m);font-size:13px;font-weight:600}
+.tab.on{background:var(--a);color:#000}
+.lead{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1a1a1a}
+.score{color:var(--g);font-weight:800}
+footer{text-align:center;color:var(--m);font-size:10px;padding:20px}
 </style>
 </head>
 <body>
 <header>
-  <div style="display:flex;align-items:center;gap:14px">
-    <div class="logo"></div>
-    <div><h1 id="ti">TMS</h1><div class="sub" id="su">Command</div></div>
-  </div>
-  <button class="chip" id="mo" onclick="tog()" style="border:0;cursor:pointer">CEO</button>
+  <div style="display:flex;align-items:center;gap:12px"><div class="logo"></div><div><h1 id="ti">TMS</h1><div class="sub" id="su">Absolute Command</div></div></div>
+  <button class="chip" id="mo" onclick="tog()" style="border:0;cursor:pointer;background:#111">CEO</button>
 </header>
 <main>
   <div id="pu">
-    <div class="card"><div style="font-size:22px;font-weight:800">Thoroughbred Moving</div><div class="sub">Instant quote · Guest book · Core + Ring</div></div>
+    <div class="card"><div style="font-size:20px;font-weight:800">Thoroughbred</div><div class="sub">Instant command · Quote · Book</div></div>
     <div class="card">
-      <div class="lab">Quote</div>
       <select id="sv"><option value="l">Labor</option><option value="u">U-Box</option></select>
-      <input type="number" id="hr" value="3" min="2" placeholder="Hours">
-      <input type="number" id="bx" value="2" min="0" placeholder="Boxes">
-      <button class="btn" onclick="qt()">Get Quote</button>
-      <div id="qo" class="hid" style="text-align:center;margin-top:16px"><div class="met" id="pr"></div><button class="btn s" onclick="document.getElementById('bk').classList.remove('hid')">Book</button></div>
+      <input type="number" id="hr" value="3" placeholder="Hours">
+      <button class="btn p" onclick="qt()">Quote</button>
+      <div id="qo" class="hid" style="text-align:center;margin-top:12px"><div class="met" id="pr"></div></div>
     </div>
-    <div class="card hid" id="bk"><input id="nm" placeholder="Name"><input id="ph" placeholder="Phone" type="tel"><button class="btn" onclick="alert('Saved')">Confirm</button></div>
   </div>
-  <div id="lg" class="hid"><div class="card"><div class="lab">CEO</div><input id="us" value="collin"><input id="pw" type="password" placeholder="Password"><button class="btn" onclick="lin()">Enter</button></div></div>
+  <div id="lg" class="hid">
+    <div class="card"><div class="lab">Access</div><input id="us" value="collin"><input id="pw" type="password" placeholder="Password"><button class="btn p" onclick="lin()">Enter Absolute Command</button></div>
+  </div>
   <div id="ce" class="hid">
     <div class="tabs">
-      <div class="tab on" onclick="tb('da')">Dash</div>
+      <div class="tab on" onclick="tb('da')">Command</div>
       <div class="tab" onclick="tb('ra')">Radar</div>
       <div class="tab" onclick="tb('op')">Ops</div>
-      <div class="tab" onclick="tb('mo')">Money</div>
+      <div class="tab" onclick="tb('mo')">Capital</div>
+      <div class="tab" onclick="tb('in')">Intel</div>
     </div>
     <div id="da">
       <div class="g">
@@ -68,45 +65,29 @@ footer{text-align:center;color:var(--m);font-size:11px;padding:24px}
         <div class="card"><div class="lab">Opps</div><div class="met">12</div></div>
         <div class="card"><div class="lab">Floor</div><div class="met" style="color:var(--w)">3</div></div>
       </div>
-      <div class="card"><div class="lab">Next</div>
-        <div class="act"><strong>Call top Radar lead</strong></div>
-        <div class="act"><strong>Log Crew Pay</strong></div>
-        <div class="act"><strong>Clear floor flags</strong></div>
+      <div class="card"><div class="lab">Immediate</div>
+        <div class="act">Deploy web app → live Bayesian radar</div>
+        <div class="act">Log Crew Pay on open jobs</div>
+        <div class="act">Clear under-floor</div>
       </div>
     </div>
-    <div id="ra" class="hid">
-      <div class="card"><div class="lab">Public Lead Radar</div><div id="rl"></div><button class="btn s" onclick="ld()">Refresh</button></div>
-    </div>
-    <div id="op" class="hid">
-      <div class="card"><div class="lab">Ops</div>
-        <button class="btn s" onclick="alert('Dispatch')">Dispatch</button>
-        <button class="btn s" onclick="alert('Crew Pay')">Crew Pay</button>
-        <button class="btn s" onclick="alert('Towns')">Town Audit</button>
-        <button class="btn s" onclick="alert('Bookings')">Bookings</button>
-      </div>
-    </div>
-    <div id="mo" class="hid">
-      <div class="card"><div class="lab">Money</div>
-        <button class="btn s" onclick="alert('Profit')">Profit Board</button>
-        <button class="btn s" onclick="alert('Rates')">Rate Card</button>
-        <button class="btn s" onclick="alert('Cash')">Cash Flow</button>
-        <button class="btn s" onclick="alert('Goals')">Goals</button>
-        <button class="btn s" onclick="alert('Comp')">Competitors</button>
-      </div>
-    </div>
+    <div id="ra" class="hid"><div class="card"><div class="lab">Bayesian Radar</div><div id="rl">Ready</div><button class="btn" onclick="ld()">Pull Ranked</button></div></div>
+    <div id="op" class="hid"><div class="card"><div class="lab">Operations</div><button class="btn" onclick="alert('Dispatch')">Dispatch</button><button class="btn" onclick="alert('Crew')">Crew Pay</button><button class="btn" onclick="alert('Towns')">Town Flags</button><button class="btn" onclick="alert('Bookings')">Bookings</button></div></div>
+    <div id="mo" class="hid"><div class="card"><div class="lab">Capital</div><button class="btn" onclick="alert('Profit')">Profit Board</button><button class="btn" onclick="alert('Rates')">Rate Control</button><button class="btn" onclick="alert('Cash')">Cash Flow</button><button class="btn" onclick="alert('Goals')">Goals</button></div></div>
+    <div id="in" class="hid"><div class="card"><div class="lab">Intel</div><button class="btn" onclick="alert('Competitors')">Competitor Pressure</button><button class="btn" onclick="alert('Zones')">Zone Profit</button><button class="btn" onclick="alert('Bayes')">Win Probability Model</button></div></div>
     <div class="card"><button class="btn d" onclick="out()">Lock</button></div>
   </div>
 </main>
-<footer>TMS Command</footer>
+<footer>TMS Absolute Command · Job Log is source of truth</footer>
 <script>
 const C={u:'collin',p:'thoroughbred'},W='https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
-function qt(){const h=+document.getElementById('hr').value||3;document.getElementById('pr').textContent='$'+Math.round(document.getElementById('sv').value==='l'?135*h:294);document.getElementById('qo').classList.remove('hid');}
-function tog(){const p=document.getElementById('pu'),l=document.getElementById('lg'),c=document.getElementById('ce');if(!c.classList.contains('hid')){out();return;}if(p.classList.contains('hid')){p.classList.remove('hid');l.classList.add('hid');document.getElementById('mo').textContent='CEO';}else{p.classList.add('hid');l.classList.remove('hid');document.getElementById('mo').textContent='Public';}}
-function lin(){if(document.getElementById('us').value.trim()===C.u&&document.getElementById('pw').value===C.p){document.getElementById('lg').classList.add('hid');document.getElementById('ce').classList.remove('hid');document.getElementById('ti').textContent='Command';document.getElementById('su').textContent='Unlocked';sessionStorage.setItem('t','1');ld();}else alert('No');}
+function qt(){document.getElementById('pr').textContent='$'+Math.round(document.getElementById('sv').value==='l'?135*(+document.getElementById('hr').value||3):294);document.getElementById('qo').classList.remove('hid');}
+function tog(){const p=document.getElementById('pu'),l=document.getElementById('lg'),c=document.getElementById('ce');if(!c.classList.contains('hid'))return out();if(p.classList.contains('hid')){p.classList.remove('hid');l.classList.add('hid');document.getElementById('mo').textContent='CEO';}else{p.classList.add('hid');l.classList.remove('hid');document.getElementById('mo').textContent='Public';}}
+function lin(){if(document.getElementById('us').value.trim()===C.u&&document.getElementById('pw').value===C.p){document.getElementById('lg').classList.add('hid');document.getElementById('ce').classList.remove('hid');document.getElementById('ti').textContent='Absolute';document.getElementById('su').textContent='Command';sessionStorage.setItem('t','1');}else alert('Denied');}
 function out(){sessionStorage.removeItem('t');document.getElementById('ce').classList.add('hid');document.getElementById('lg').classList.add('hid');document.getElementById('pu').classList.remove('hid');document.getElementById('ti').textContent='TMS';document.getElementById('mo').textContent='CEO';}
-function tb(id){['da','ra','op','mo'].forEach(x=>document.getElementById(x).classList.add('hid'));document.getElementById(id).classList.remove('hid');document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));event.target.classList.add('on');}
-async function ld(){const e=document.getElementById('rl');e.textContent='Loading…';try{const r=await fetch(W+'?action=radar');const d=await r.json();const L=d.leads||[];e.innerHTML=L.length?L.slice(0,10).map(l=>`<div class="lead"><span>${l.Customer||l.Name||'Lead'}</span><span class="score">${l.Score||'—'}</span></div>`).join(''):'Deploy web app';}catch(_){e.textContent='Offline';}}
-if(sessionStorage.getItem('t')){document.getElementById('pu').classList.add('hid');document.getElementById('ce').classList.remove('hid');document.getElementById('ti').textContent='Command';ld();}
+function tb(id){['da','ra','op','mo','in'].forEach(x=>document.getElementById(x).classList.add('hid'));document.getElementById(id).classList.remove('hid');document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));event.target.classList.add('on');}
+async function ld(){const e=document.getElementById('rl');e.textContent='Ranking…';try{const r=await fetch(W+'?action=radar');const d=await r.json();e.innerHTML=(d.leads||[]).slice(0,8).map(l=>`<div class="lead"><span>${l.Customer||l.Name||'Lead'}</span><span class="score">${l.Score||l.winProb||'—'}</span></div>`).join('')||'Deploy to activate';}catch(_){e.textContent='Offline until deploy';}}
+if(sessionStorage.getItem('t')){document.getElementById('pu').classList.add('hid');document.getElementById('ce').classList.remove('hid');document.getElementById('ti').textContent='Absolute';}
 </script>
 </body>
 </html>
