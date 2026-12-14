@@ -48,7 +48,7 @@ footer{text-align:center;color:var(--m);font-size:10px;padding:20px}
     </div>
   </div>
   <div id="lg" class="hid">
-    <div class="card"><div class="lab">Access</div><input id="us" value="collin"><input id="pw" type="password" placeholder="Password"><button class="btn p" onclick="lin()">Enter Absolute Command</button></div>
+    <div class="card"><div class="lab">Access</div><input id="us" placeholder="Name"><input id="pw" type="password" placeholder="Password"><button class="btn p" onclick="lin()">Enter Absolute Command</button></div>
   </div>
   <div id="ce" class="hid">
     <div class="tabs">
@@ -80,14 +80,13 @@ footer{text-align:center;color:var(--m);font-size:10px;padding:20px}
 </main>
 <footer>TMS Absolute Command · Job Log is source of truth</footer>
 <script>
-const C={u:'collin',p:'thoroughbred'},W='https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
+const W='https://script.google.com/macros/s/YOUR_DEPLOYMENT_ID/exec';
 function qt(){document.getElementById('pr').textContent='$'+Math.round(document.getElementById('sv').value==='l'?135*(+document.getElementById('hr').value||3):294);document.getElementById('qo').classList.remove('hid');}
 function tog(){const p=document.getElementById('pu'),l=document.getElementById('lg'),c=document.getElementById('ce');if(!c.classList.contains('hid'))return out();if(p.classList.contains('hid')){p.classList.remove('hid');l.classList.add('hid');document.getElementById('mo').textContent='CEO';}else{p.classList.add('hid');l.classList.remove('hid');document.getElementById('mo').textContent='Public';}}
-function lin(){if(document.getElementById('us').value.trim()===C.u&&document.getElementById('pw').value===C.p){document.getElementById('lg').classList.add('hid');document.getElementById('ce').classList.remove('hid');document.getElementById('ti').textContent='Absolute';document.getElementById('su').textContent='Command';sessionStorage.setItem('t','1');}else alert('Denied');}
+function lin(){alert('CEO sign-in is in the Thoroughbred app now. Open the app link and use your name and PIN.');}
 function out(){sessionStorage.removeItem('t');document.getElementById('ce').classList.add('hid');document.getElementById('lg').classList.add('hid');document.getElementById('pu').classList.remove('hid');document.getElementById('ti').textContent='TMS';document.getElementById('mo').textContent='CEO';}
 function tb(id){['da','ra','op','mo','in'].forEach(x=>document.getElementById(x).classList.add('hid'));document.getElementById(id).classList.remove('hid');document.querySelectorAll('.tab').forEach(e=>e.classList.remove('on'));event.target.classList.add('on');}
 async function ld(){const e=document.getElementById('rl');e.textContent='Ranking…';try{const r=await fetch(W+'?action=radar');const d=await r.json();e.innerHTML=(d.leads||[]).slice(0,8).map(l=>`<div class="lead"><span>${l.Customer||l.Name||'Lead'}</span><span class="score">${l.Score||l.winProb||'—'}</span></div>`).join('')||'Deploy to activate';}catch(_){e.textContent='Offline until deploy';}}
-if(sessionStorage.getItem('t')){document.getElementById('pu').classList.add('hid');document.getElementById('ce').classList.remove('hid');document.getElementById('ti').textContent='Absolute';}
 </script>
 </body>
 </html>
